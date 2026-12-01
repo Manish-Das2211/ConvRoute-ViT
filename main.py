@@ -380,7 +380,7 @@ def validate(val_loader, model, criterion, lr, args, epoch=None):
     f.close()
 
     if epoch is not None and epoch >= 99:
-        f = open('/media/iiita/PhD/MD/Manish_Das/PAEViT/finallog.txt', 'a')
+        f = open(os.path.join(save_path, 'finallog.txt'), 'a')
         f.write('Epoch: %s, Final Accuracy of %s: %.3f\n' % (epoch+1, args.exp_name, best_acc1))
         f.close()
 
