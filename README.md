@@ -61,7 +61,6 @@ ConvRoute-ViT/
 │       └── words.txt
 │
 ├── CheckpointsResults/
-├── tensorboard/
 │
 ├── requirements.txt
 ├── README.md
@@ -81,9 +80,8 @@ The dataset loader handles dataset loading and preprocessing. TinyImageNet valid
 
 Clone the repository:
 
+Then enter into the cloned folder: 
 ```bash
-git clone https://github.com/Manish-Das2211/ConvRoute-ViT.git
-
 cd ConvRoute-ViT
 ```
 
@@ -149,11 +147,6 @@ Training checkpoints and experimental results are automatically saved under:
 CheckpointsResults/
 ```
 
-TensorBoard logs are saved under:
-
-```text
-tensorboard/
-```
 
 The training script saves:
 
@@ -181,11 +174,4 @@ python main.py \
     --exp_name ConvRoute_CIFAR100 \
     --resume
 
-### 6. Hardware Requirements
 
-The experiments were conducted using:
-
-- GPU: NVIDIA GeForce RTX 4090 (24 GB VRAM)
-- CPU: 13th Generation Intel Core i9
-- Framework: PyTorch
-- Operating System: Ubuntu
