@@ -37,7 +37,7 @@ ConvRoute-ViT/
 │
 ├── main.py
 │
-├── models/├── conv_route.py 
+├── models/── conv_route.py 
 ├── utils/
 │
 ├── dataset/
@@ -62,7 +62,6 @@ ConvRoute-ViT/
 │
 ├── CheckpointsResults/
 │
-├── requirements.txt
 ├── README.md
 └── LICENSE
 ```
