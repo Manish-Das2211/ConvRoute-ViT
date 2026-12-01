@@ -1,5 +1,5 @@
 # ConvRoute-ViT: Convolutional Token Routing for Efficient Vision Transformers
-# 🎉🎊 Paper Accepted at IEEE TENCON 2026! 🎊🎉
+#  Paper Accepted at IEEE TENCON 2026! 
 
 
 Official implementation of **ConvRoute-ViT**, a convolutional token routing framework for efficient Vision Transformers.
