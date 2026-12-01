@@ -78,7 +78,8 @@ The dataset loader handles dataset loading and preprocessing. TinyImageNet valid
 
 ### 2. Installation
 
-Clone the repository:
+Clone the repository: 
+ git clone https://github.com/Manish-Das2211/ConvRoute-ViT.git
 
 Then enter into the cloned folder: 
 ```bash
@@ -174,4 +175,30 @@ python main.py \
     --exp_name ConvRoute_CIFAR100 \
     --resume
 
+## Citation
 
+If you use ConvRoute-ViT in your research, please cite our paper:
+
+**Paper:** ConvRoute-ViT: Convolutional Token Routing for Efficient Vision Transformers
+
+**Authors:** Manish Das, Shiv Ram Dubey, and Satish Kumar Singh
+
+**arXiv:** https://arxiv.org/abs/2610.38284
+
+### BibTeX
+
+```bibtex
+@misc{das2026convroutevit,
+  title={ConvRoute-ViT: Convolutional Token Routing for Efficient Vision Transformers},
+  author={Das, Manish and Dubey, Shiv Ram and Singh, Satish Kumar},
+  year={2026},
+  eprint={2610.38284},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2610.38284}
+}
+```
+
+We kindly request that researchers using this implementation acknowledge and cite the original paper in their publications.
+
+Thank you for citing our work and supporting reproducible research!
