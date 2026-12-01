@@ -25,3 +25,167 @@ The proposed method employs a hierarchical dual-stage routing mechanism that:
 - Progressively reduces token redundancy across transformer layers.
 
 
+### 1. Dataset Directory Structure
+
+Download the datasets and place them inside the `dataset/` directory in the repository.
+
+The expected organization is:
+
+```text
+ConvRoute-ViT/
+│
+├── conv_route.py
+├── main.py
+│
+├── models/
+├── utils/
+│
+├── dataset/
+│   │
+│   ├── cifar-100-python/
+│   │   ├── train
+│   │   ├── test
+│   │   └── meta
+│   │
+│   └── tiny-imagenet-200/
+│       ├── train/
+│       │   ├── n01443537/
+│       │   ├── n01629819/
+│       │   └── ...
+│       │
+│       ├── val/
+│       │   ├── images/
+│       │   └── val_annotations.txt
+│       │
+│       ├── wnids.txt
+│       └── words.txt
+│
+├── CheckpointsResults/
+├── tensorboard/
+│
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
+
+**Dataset preparation:**
+
+- **CIFAR-100:** Download from the [official CIFAR-100 website](https://www.cs.toronto.edu/~kriz/cifar.html) and extract it into `dataset/`.
+- **TinyImageNet:** Download from the [official ImageNet website](https://www.image-net.org/) and extract it into `dataset/tiny-imagenet-200/`.
+
+The dataset root is specified using `--data_path ./dataset`.
+
+The dataset loader handles dataset loading and preprocessing. TinyImageNet validation images should be organized into class-specific directories if the loader uses `ImageFolder`.
+
+### 2. Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Manish-Das2211/ConvRoute-ViT.git
+
+cd ConvRoute-ViT
+```
+
+Create and activate the environment:
+
+```bash
+conda create -n convroute python=3.10 -y
+
+conda activate convroute
+```
+
+Install the dependencies:
+
+```bash
+pip install torch torchvision
+pip install numpy pillow tqdm matplotlib scikit-learn
+pip install einops colorama torchsummary tensorboard
+```
+
+Install any additional dependencies required by the utility modules.
+
+### 3. Training
+
+**CIFAR-100**
+
+```bash
+python main.py \
+    --model vit_convroute \
+    --dataset CIFAR100 \
+    --data_path ./dataset \
+    --epochs 100 \
+    --warmup 10 \
+    --batch_size 128 \
+    --lr 0.003 \
+    --weight-decay 0.05 \
+    --workers 4 \
+    --gpu 0 \
+    --exp_name ConvRoute_CIFAR100
+```
+
+**TinyImageNet**
+
+```bash
+python main.py \
+    --model vit_convroute \
+    --dataset T-IMNET \
+    --data_path ./dataset \
+    --epochs 100 \
+    --warmup 10 \
+    --batch_size 128 \
+    --lr 0.003 \
+    --weight-decay 0.05 \
+    --workers 4 \
+    --gpu 0 \
+    --exp_name ConvRoute_TinyImageNet
+```
+
+### 4. Checkpoints and Logs
+
+Training checkpoints and experimental results are automatically saved under:
+
+```text
+CheckpointsResults/
+```
+
+TensorBoard logs are saved under:
+
+```text
+tensorboard/
+```
+
+The training script saves:
+
+- `checkpoint.pth` – Latest training checkpoint.
+- `best.pth` – Best-performing model checkpoint.
+- `results.txt` – Training and validation results.
+- `history.csv` – Training log history.
+
+### 5. Resume Training
+
+To resume training from a previously saved checkpoint, use:
+
+```bash
+python main.py \
+    --model vit_convroute \
+    --dataset CIFAR100 \
+    --data_path ./dataset \
+    --epochs 100 \
+    --warmup 10 \
+    --batch_size 128 \
+    --lr 0.003 \
+    --weight-decay 0.05 \
+    --workers 4 \
+    --gpu 0 \
+    --exp_name ConvRoute_CIFAR100 \
+    --resume
+
+### 6. Hardware Requirements
+
+The experiments were conducted using:
+
+- GPU: NVIDIA GeForce RTX 4090 (24 GB VRAM)
+- CPU: 13th Generation Intel Core i9
+- Framework: PyTorch
+- Operating System: Ubuntu
