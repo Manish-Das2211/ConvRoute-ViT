@@ -35,10 +35,9 @@ The expected organization is:
 ```text
 ConvRoute-ViT/
 │
-├── conv_route.py
 ├── main.py
 │
-├── models/
+├── models/├── conv_route.py 
 ├── utils/
 │
 ├── dataset/
